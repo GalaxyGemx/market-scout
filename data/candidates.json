@@ -1,0 +1,333 @@
+{
+  "metadata": {
+    "niche": "HVAC",
+    "geography": "St. Louis, MO",
+    "generated_at": "2026-12-23T01:15:51Z",
+    "mode": "dry-run",
+    "source": "offline-fixture",
+    "count": 6
+  },
+  "candidates": [
+    {
+      "id": "cand-01",
+      "name": "Gateway HVAC Solutions",
+      "url": "http://gateway-hvac.example.com",
+      "category": "HVAC",
+      "geography": "St. Louis, MO",
+      "address": "4120 Manchester Ave, St. Louis, MO 63110",
+      "contact": {
+        "phone": "(314) 555-0142",
+        "email": "info@gateway-hvac.example.com",
+        "contact_page": "http://gateway-hvac.example.com/contact.html"
+      },
+      "social_signals": {
+        "google_business_profile": true,
+        "google_rating": 3.8,
+        "review_count": 142,
+        "facebook": "https://facebook.com/gateway-hvac-stlouis",
+        "instagram": null,
+        "linkedin": "https://linkedin.com/company/gateway-hvac",
+        "yelp": "https://yelp.com/biz/gateway-hvac-stlouis",
+        "careers_url": "http://gateway-hvac.example.com/careers",
+        "active_job_posts": 3,
+        "review_snippets": [
+          "Left two voicemails and waited over 48 hours for a callback on an urgent request.",
+          "Great crew once they showed up, but there is no online booking and scheduling took three phone calls."
+        ],
+        "hiring_snippets": [
+          "Urgently hiring full-time Dispatcher / Office Scheduler",
+          "Customer Service Representative (phone intake & callback coordination)",
+          "Lead Field Technician"
+        ]
+      },
+      "source": "dry-run-fixture",
+      "dry_run_profile": {
+        "http_status": 200,
+        "load_time_ms": 4250,
+        "uses_https": false,
+        "ssl_valid": false,
+        "has_viewport": false,
+        "html_bytes": 184200,
+        "has_booking_platform": false,
+        "booking_platform": null,
+        "has_intake_form": false,
+        "has_booking_cta": false,
+        "has_local_business_schema": false,
+        "schema_types": [],
+        "title": "Home Page | Welcome",
+        "meta_description": "",
+        "has_h1": false,
+        "has_canonical": false,
+        "has_og_tags": false,
+        "mentions_geography": false,
+        "has_careers_link": true
+      }
+    },
+    {
+      "id": "cand-02",
+      "name": "Midwest Precision HVAC",
+      "url": "https://midwest-hvac.example.com",
+      "category": "HVAC",
+      "geography": "St. Louis, MO",
+      "address": "7815 Forsyth Blvd, Clayton, MO 63105",
+      "contact": {
+        "phone": "(314) 555-0188",
+        "email": null,
+        "contact_page": null
+      },
+      "social_signals": {
+        "google_business_profile": true,
+        "google_rating": 4.0,
+        "review_count": 96,
+        "facebook": "https://facebook.com/midwest-hvac",
+        "instagram": "https://instagram.com/midwesthvac",
+        "linkedin": null,
+        "yelp": null,
+        "careers_url": "https://midwest-hvac.example.com/jobs",
+        "active_job_posts": 2,
+        "review_snippets": [
+          "Their website form threw an error on my phone, so I had to call back the next morning.",
+          "Pricing quote felt unclear until the final invoice arrived."
+        ],
+        "hiring_snippets": [
+          "Front Desk Intake Coordinator needed immediately",
+          "Office Manager / Billing Specialist"
+        ]
+      },
+      "source": "dry-run-fixture",
+      "dry_run_profile": {
+        "http_status": 503,
+        "load_time_ms": 3890,
+        "uses_https": true,
+        "ssl_valid": true,
+        "has_viewport": true,
+        "html_bytes": 14200,
+        "error_message": "Simulated intermittent 503 Service Unavailable during peak hours",
+        "has_booking_platform": false,
+        "booking_platform": null,
+        "has_intake_form": false,
+        "has_booking_cta": false,
+        "has_local_business_schema": false,
+        "schema_types": [],
+        "title": "Service Temporarily Unavailable",
+        "meta_description": "",
+        "has_h1": true,
+        "has_canonical": false,
+        "has_og_tags": false,
+        "mentions_geography": false,
+        "has_careers_link": true
+      }
+    },
+    {
+      "id": "cand-03",
+      "name": "Archway HVAC Pros",
+      "url": "https://archway-hvac.example.com",
+      "category": "HVAC",
+      "geography": "St. Louis, MO",
+      "address": "11420 Gravois Rd, St. Louis, MO 63126",
+      "contact": {
+        "phone": "(314) 555-0126",
+        "email": "service@archway-hvac.example.com",
+        "contact_page": "https://archway-hvac.example.com/contact"
+      },
+      "social_signals": {
+        "google_business_profile": true,
+        "google_rating": 4.2,
+        "review_count": 78,
+        "facebook": "https://facebook.com/archway-hvac",
+        "instagram": null,
+        "linkedin": null,
+        "yelp": "https://yelp.com/biz/archway-hvac",
+        "careers_url": null,
+        "active_job_posts": 1,
+        "review_snippets": [
+          "Friendly team, but wish I could request an estimate and pick a time slot online instead of playing phone tag."
+        ],
+        "hiring_snippets": [
+          "Part-time Receptionist / Appointment Scheduler"
+        ]
+      },
+      "source": "dry-run-fixture",
+      "dry_run_profile": {
+        "http_status": 200,
+        "load_time_ms": 1820,
+        "uses_https": true,
+        "ssl_valid": true,
+        "has_viewport": true,
+        "html_bytes": 96500,
+        "has_booking_platform": false,
+        "booking_platform": null,
+        "has_intake_form": false,
+        "has_booking_cta": true,
+        "has_local_business_schema": false,
+        "schema_types": [
+          "WebSite"
+        ],
+        "title": "Archway HVAC Pros",
+        "meta_description": "Quality HVAC service for homes and businesses.",
+        "has_h1": true,
+        "has_canonical": false,
+        "has_og_tags": false,
+        "mentions_geography": false,
+        "has_careers_link": false
+      }
+    },
+    {
+      "id": "cand-04",
+      "name": "Heartland HVAC & Supply",
+      "url": "https://heartland-hvac.example.com",
+      "category": "HVAC",
+      "geography": "St. Louis, MO",
+      "address": "2908 Chippewa St, St. Louis, MO 63118",
+      "contact": {
+        "phone": "(314) 555-0164",
+        "email": "desk@heartland-hvac.example.com",
+        "contact_page": "https://heartland-hvac.example.com/contact"
+      },
+      "social_signals": {
+        "google_business_profile": true,
+        "google_rating": 4.3,
+        "review_count": 54,
+        "facebook": null,
+        "instagram": null,
+        "linkedin": null,
+        "yelp": "https://yelp.com/biz/heartland-hvac",
+        "careers_url": "https://heartland-hvac.example.com/hiring",
+        "active_job_posts": 2,
+        "review_snippets": [
+          "Had to wait all afternoon because nobody sent a clear arrival window update."
+        ],
+        "hiring_snippets": [
+          "Service Coordinator (scheduling and customer updates)",
+          "Apprentice Specialist"
+        ]
+      },
+      "source": "dry-run-fixture",
+      "dry_run_profile": {
+        "http_status": 200,
+        "load_time_ms": 3180,
+        "uses_https": true,
+        "ssl_valid": true,
+        "has_viewport": false,
+        "html_bytes": 148000,
+        "has_booking_platform": false,
+        "booking_platform": null,
+        "has_intake_form": true,
+        "has_booking_cta": false,
+        "has_local_business_schema": false,
+        "schema_types": [],
+        "title": "Heartland HVAC | St. Louis",
+        "meta_description": "",
+        "has_h1": true,
+        "has_canonical": false,
+        "has_og_tags": true,
+        "mentions_geography": true,
+        "has_careers_link": true
+      }
+    },
+    {
+      "id": "cand-05",
+      "name": "Cornerstone HVAC Group",
+      "url": "https://cornerstone-hvac.example.com",
+      "category": "HVAC",
+      "geography": "St. Louis, MO",
+      "address": "9640 Olive Blvd, Olivette, MO 63132",
+      "contact": {
+        "phone": "(314) 555-0193",
+        "email": "hello@cornerstone-hvac.example.com",
+        "contact_page": "https://cornerstone-hvac.example.com/contact"
+      },
+      "social_signals": {
+        "google_business_profile": true,
+        "google_rating": 4.5,
+        "review_count": 44,
+        "facebook": "https://facebook.com/cornerstone-hvac",
+        "instagram": "https://instagram.com/cornerstonehvac",
+        "linkedin": "https://linkedin.com/company/cornerstone-hvac",
+        "yelp": null,
+        "careers_url": null,
+        "active_job_posts": 0,
+        "review_snippets": [
+          "Fast booking, though the written estimate breakdown lacked line-item detail."
+        ],
+        "hiring_snippets": []
+      },
+      "source": "dry-run-fixture",
+      "dry_run_profile": {
+        "http_status": 200,
+        "load_time_ms": 1190,
+        "uses_https": true,
+        "ssl_valid": true,
+        "has_viewport": true,
+        "html_bytes": 62000,
+        "has_booking_platform": true,
+        "booking_platform": "Calendly",
+        "has_intake_form": true,
+        "has_booking_cta": true,
+        "has_local_business_schema": false,
+        "schema_types": [
+          "Organization"
+        ],
+        "title": "Cornerstone HVAC Group",
+        "meta_description": "",
+        "has_h1": true,
+        "has_canonical": true,
+        "has_og_tags": false,
+        "mentions_geography": false,
+        "has_careers_link": false
+      }
+    },
+    {
+      "id": "cand-06",
+      "name": "Crestview HVAC Co.",
+      "url": "https://crestview-hvac.example.com",
+      "category": "HVAC",
+      "geography": "St. Louis, MO",
+      "address": "14210 Ladue Rd, Chesterfield, MO 63017",
+      "contact": {
+        "phone": "(314) 555-0175",
+        "email": "support@crestview-hvac.example.com",
+        "contact_page": "https://crestview-hvac.example.com/contact"
+      },
+      "social_signals": {
+        "google_business_profile": true,
+        "google_rating": 4.8,
+        "review_count": 115,
+        "facebook": "https://facebook.com/crestview-hvac",
+        "instagram": "https://instagram.com/crestviewhvac",
+        "linkedin": "https://linkedin.com/company/crestview-hvac",
+        "yelp": "https://yelp.com/biz/crestview-hvac",
+        "careers_url": null,
+        "active_job_posts": 0,
+        "review_snippets": [
+          "Booked online in two minutes and received confirmation texts right away."
+        ],
+        "hiring_snippets": []
+      },
+      "source": "dry-run-fixture",
+      "dry_run_profile": {
+        "http_status": 200,
+        "load_time_ms": 880,
+        "uses_https": true,
+        "ssl_valid": true,
+        "has_viewport": true,
+        "html_bytes": 48500,
+        "has_booking_platform": true,
+        "booking_platform": "ServiceTitan",
+        "has_intake_form": true,
+        "has_booking_cta": true,
+        "has_local_business_schema": true,
+        "schema_types": [
+          "LocalBusiness"
+        ],
+        "title": "Crestview HVAC Co. | St. Louis, MO",
+        "meta_description": "Licensed HVAC serving St. Louis, MO with online scheduling and transparent pricing.",
+        "has_h1": true,
+        "has_canonical": true,
+        "has_og_tags": true,
+        "mentions_geography": true,
+        "has_careers_link": false
+      }
+    }
+  ]
+}

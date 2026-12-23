@@ -1,0 +1,799 @@
+{
+  "metadata": {
+    "niche": "HVAC",
+    "geography": "St. Louis, MO",
+    "source_candidates_file": "/home/antigravity/projects/market-scout/data/candidates.json",
+    "generated_at": "2026-12-23T01:15:51Z",
+    "mode": "dry-run",
+    "candidates_evaluated": 6
+  },
+  "opportunities": [
+    {
+      "id": "cand-01",
+      "name": "Gateway HVAC Solutions",
+      "url": "http://gateway-hvac.example.com",
+      "category": "HVAC",
+      "geography": "St. Louis, MO",
+      "address": "4120 Manchester Ave, St. Louis, MO 63110",
+      "contact": {
+        "phone": "(314) 555-0142",
+        "email": "info@gateway-hvac.example.com",
+        "contact_page": "http://gateway-hvac.example.com/contact.html"
+      },
+      "social_signals": {
+        "google_business_profile": true,
+        "google_rating": 3.8,
+        "review_count": 142,
+        "facebook": "https://facebook.com/gateway-hvac-stlouis",
+        "instagram": null,
+        "linkedin": "https://linkedin.com/company/gateway-hvac",
+        "yelp": "https://yelp.com/biz/gateway-hvac-stlouis",
+        "careers_url": "http://gateway-hvac.example.com/careers",
+        "active_job_posts": 3,
+        "review_snippets": [
+          "Left two voicemails and waited over 48 hours for a callback on an urgent request.",
+          "Great crew once they showed up, but there is no online booking and scheduling took three phone calls."
+        ],
+        "hiring_snippets": [
+          "Urgently hiring full-time Dispatcher / Office Scheduler",
+          "Customer Service Representative (phone intake & callback coordination)",
+          "Lead Field Technician"
+        ]
+      },
+      "telemetry_mode": "dry-run-fixture",
+      "gaps": {
+        "slow_or_broken_site": {
+          "gap_type": "slow_or_broken_site",
+          "label": "Slow or Broken Site",
+          "detected": true,
+          "severity": 4,
+          "confidence": "high",
+          "evidence": "slow load (4.2s); no valid HTTPS/TLS; missing mobile viewport meta tag",
+          "details": {
+            "http_status": 200,
+            "load_time_ms": 4250,
+            "uses_https": false,
+            "ssl_valid": false,
+            "has_viewport": false,
+            "html_bytes": 184200
+          }
+        },
+        "missing_booking_intake": {
+          "gap_type": "missing_booking_intake",
+          "label": "Missing Booking or Intake",
+          "detected": true,
+          "severity": 5,
+          "confidence": "high",
+          "evidence": "no embedded booking platform or intake form detected; review confirms booking/intake friction; missing clear booking/estimate CTA",
+          "details": {
+            "has_booking_platform": false,
+            "booking_platform": null,
+            "has_intake_form": false,
+            "has_booking_cta": false,
+            "friction_review_count": 1
+          }
+        },
+        "weak_local_seo_schema": {
+          "gap_type": "weak_local_seo_schema",
+          "label": "Weak Local SEO / Schema",
+          "detected": true,
+          "severity": 5,
+          "confidence": "high",
+          "evidence": "missing LocalBusiness JSON-LD schema; missing meta description; title missing target city/niche focus; missing H1 heading; missing canonical link; missing OpenGraph tags",
+          "details": {
+            "has_local_business_schema": false,
+            "schema_types": [],
+            "title": "Home Page | Welcome",
+            "has_meta_description": false,
+            "has_h1": false,
+            "has_canonical": false,
+            "has_og_tags": false,
+            "mentions_geography": false
+          }
+        },
+        "negative_review_themes": {
+          "gap_type": "negative_review_themes",
+          "label": "Negative Review Themes",
+          "detected": true,
+          "severity": 4,
+          "confidence": "high",
+          "evidence": "callback/response delay, scheduling/booking friction (3.8/5 across 142 reviews)",
+          "details": {
+            "google_rating": 3.8,
+            "review_count": 142,
+            "themes": [
+              "callback/response delay",
+              "scheduling/booking friction"
+            ],
+            "cited_snippets": [
+              "Left two voicemails and waited over 48 hours for a callback on an urgent request.",
+              "Great crew once they showed up, but there is no online booking and scheduling took three phone calls."
+            ]
+          }
+        },
+        "hiring_pain": {
+          "gap_type": "hiring_pain",
+          "label": "Hiring / Ops Bottleneck",
+          "detected": true,
+          "severity": 5,
+          "confidence": "high",
+          "evidence": "3 active job post(s); bottleneck role(s): Urgently hiring full-time Dispatcher / Office Scheduler; Customer Service Representative (phone intake & callback coordination)",
+          "details": {
+            "active_job_posts": 3,
+            "careers_url": "http://gateway-hvac.example.com/careers",
+            "has_careers_link": true,
+            "bottleneck_roles": [
+              "Urgently hiring full-time Dispatcher / Office Scheduler",
+              "Customer Service Representative (phone intake & callback coordination)"
+            ]
+          }
+        }
+      },
+      "detected_gap_count": 5,
+      "scores": {
+        "pain_severity_score": 91.6,
+        "ease_of_build_score": 88.0,
+        "deal_value_score": 100.0,
+        "opportunity_score": 93.0
+      },
+      "offer": {
+        "exact_pain_signal": "no embedded booking platform or intake form detected; review confirms booking/intake friction; missing clear booking/estimate CTA; missing LocalBusiness JSON-LD schema; missing meta description; title missing target city/niche focus; missing H1 heading; missing canonical link; missing OpenGraph tags; 3 active job post(s); bottleneck role(s): Urgently hiring full-time Dispatcher / Office Scheduler; Customer Service Representative (phone intake & callback coordination)",
+        "recommended_build": "Fast Mobile Landing Page + Instant Estimate & Online Booking Flow + Automated Intake/Callback Triage",
+        "estimated_price_band": "$5,500–$9,000",
+        "first_outreach_hook": "Saw Gateway HVAC Solutions doesn't have self-serve booking live yet, and a recent review mentioned scheduling friction. Want to see a lightweight estimate/booking flow tailored to your crew?"
+      },
+      "rank": 1
+    },
+    {
+      "id": "cand-02",
+      "name": "Midwest Precision HVAC",
+      "url": "https://midwest-hvac.example.com",
+      "category": "HVAC",
+      "geography": "St. Louis, MO",
+      "address": "7815 Forsyth Blvd, Clayton, MO 63105",
+      "contact": {
+        "phone": "(314) 555-0188",
+        "email": null,
+        "contact_page": null
+      },
+      "social_signals": {
+        "google_business_profile": true,
+        "google_rating": 4.0,
+        "review_count": 96,
+        "facebook": "https://facebook.com/midwest-hvac",
+        "instagram": "https://instagram.com/midwesthvac",
+        "linkedin": null,
+        "yelp": null,
+        "careers_url": "https://midwest-hvac.example.com/jobs",
+        "active_job_posts": 2,
+        "review_snippets": [
+          "Their website form threw an error on my phone, so I had to call back the next morning.",
+          "Pricing quote felt unclear until the final invoice arrived."
+        ],
+        "hiring_snippets": [
+          "Front Desk Intake Coordinator needed immediately",
+          "Office Manager / Billing Specialist"
+        ]
+      },
+      "telemetry_mode": "dry-run-fixture",
+      "gaps": {
+        "slow_or_broken_site": {
+          "gap_type": "slow_or_broken_site",
+          "label": "Slow or Broken Site",
+          "detected": true,
+          "severity": 5,
+          "confidence": "high",
+          "evidence": "Simulated intermittent 503 Service Unavailable during peak hours; slow load (3.9s)",
+          "details": {
+            "http_status": 503,
+            "load_time_ms": 3890,
+            "uses_https": true,
+            "ssl_valid": true,
+            "has_viewport": true,
+            "html_bytes": 14200
+          }
+        },
+        "missing_booking_intake": {
+          "gap_type": "missing_booking_intake",
+          "label": "Missing Booking or Intake",
+          "detected": true,
+          "severity": 5,
+          "confidence": "high",
+          "evidence": "no embedded booking platform or intake form detected; review confirms booking/intake friction; missing clear booking/estimate CTA",
+          "details": {
+            "has_booking_platform": false,
+            "booking_platform": null,
+            "has_intake_form": false,
+            "has_booking_cta": false,
+            "friction_review_count": 1
+          }
+        },
+        "weak_local_seo_schema": {
+          "gap_type": "weak_local_seo_schema",
+          "label": "Weak Local SEO / Schema",
+          "detected": true,
+          "severity": 5,
+          "confidence": "high",
+          "evidence": "missing LocalBusiness JSON-LD schema; missing meta description; title missing target city/niche focus; missing canonical link; missing OpenGraph tags",
+          "details": {
+            "has_local_business_schema": false,
+            "schema_types": [],
+            "title": "Service Temporarily Unavailable",
+            "has_meta_description": false,
+            "has_h1": true,
+            "has_canonical": false,
+            "has_og_tags": false,
+            "mentions_geography": false
+          }
+        },
+        "negative_review_themes": {
+          "gap_type": "negative_review_themes",
+          "label": "Negative Review Themes",
+          "detected": true,
+          "severity": 5,
+          "confidence": "high",
+          "evidence": "callback/response delay, website/form failure, quote/billing opacity (4.0/5 across 96 reviews)",
+          "details": {
+            "google_rating": 4.0,
+            "review_count": 96,
+            "themes": [
+              "callback/response delay",
+              "website/form failure",
+              "quote/billing opacity"
+            ],
+            "cited_snippets": [
+              "Their website form threw an error on my phone, so I had to call back the next morning.",
+              "Pricing quote felt unclear until the final invoice arrived."
+            ]
+          }
+        },
+        "hiring_pain": {
+          "gap_type": "hiring_pain",
+          "label": "Hiring / Ops Bottleneck",
+          "detected": true,
+          "severity": 4,
+          "confidence": "high",
+          "evidence": "2 active job post(s); bottleneck role(s): Front Desk Intake Coordinator needed immediately; Office Manager / Billing Specialist",
+          "details": {
+            "active_job_posts": 2,
+            "careers_url": "https://midwest-hvac.example.com/jobs",
+            "has_careers_link": true,
+            "bottleneck_roles": [
+              "Front Desk Intake Coordinator needed immediately",
+              "Office Manager / Billing Specialist"
+            ]
+          }
+        }
+      },
+      "detected_gap_count": 5,
+      "scores": {
+        "pain_severity_score": 96.8,
+        "ease_of_build_score": 82.0,
+        "deal_value_score": 88.0,
+        "opportunity_score": 89.7
+      },
+      "offer": {
+        "exact_pain_signal": "Simulated intermittent 503 Service Unavailable during peak hours; slow load (3.9s); no embedded booking platform or intake form detected; review confirms booking/intake friction; missing clear booking/estimate CTA; missing LocalBusiness JSON-LD schema; missing meta description; title missing target city/niche focus; missing canonical link; missing OpenGraph tags; 2 active job post(s); bottleneck role(s): Front Desk Intake Coordinator needed immediately; Office Manager / Billing Specialist",
+        "recommended_build": "Reliable HTTPS Landing Fix + Instant Estimate & Online Booking Flow + Automated Intake/Callback Triage",
+        "estimated_price_band": "$5,500–$9,000",
+        "first_outreach_hook": "Noticed Midwest Precision HVAC's site currently shows Simulated intermittent 503 Service Unavailable during peak hours; slow load (3.9s)—which usually costs mobile callers before they ever dial. Happy to share a short 3-point fix checklist if helpful."
+      },
+      "rank": 2
+    },
+    {
+      "id": "cand-04",
+      "name": "Heartland HVAC & Supply",
+      "url": "https://heartland-hvac.example.com",
+      "category": "HVAC",
+      "geography": "St. Louis, MO",
+      "address": "2908 Chippewa St, St. Louis, MO 63118",
+      "contact": {
+        "phone": "(314) 555-0164",
+        "email": "desk@heartland-hvac.example.com",
+        "contact_page": "https://heartland-hvac.example.com/contact"
+      },
+      "social_signals": {
+        "google_business_profile": true,
+        "google_rating": 4.3,
+        "review_count": 54,
+        "facebook": null,
+        "instagram": null,
+        "linkedin": null,
+        "yelp": "https://yelp.com/biz/heartland-hvac",
+        "careers_url": "https://heartland-hvac.example.com/hiring",
+        "active_job_posts": 2,
+        "review_snippets": [
+          "Had to wait all afternoon because nobody sent a clear arrival window update."
+        ],
+        "hiring_snippets": [
+          "Service Coordinator (scheduling and customer updates)",
+          "Apprentice Specialist"
+        ]
+      },
+      "telemetry_mode": "dry-run-fixture",
+      "gaps": {
+        "slow_or_broken_site": {
+          "gap_type": "slow_or_broken_site",
+          "label": "Slow or Broken Site",
+          "detected": true,
+          "severity": 4,
+          "confidence": "high",
+          "evidence": "slow load (3.2s); missing mobile viewport meta tag",
+          "details": {
+            "http_status": 200,
+            "load_time_ms": 3180,
+            "uses_https": true,
+            "ssl_valid": true,
+            "has_viewport": false,
+            "html_bytes": 148000
+          }
+        },
+        "missing_booking_intake": {
+          "gap_type": "missing_booking_intake",
+          "label": "Missing Booking or Intake",
+          "detected": true,
+          "severity": 3,
+          "confidence": "high",
+          "evidence": "basic contact form only (no live self-serve scheduling); missing clear booking/estimate CTA",
+          "details": {
+            "has_booking_platform": false,
+            "booking_platform": null,
+            "has_intake_form": true,
+            "has_booking_cta": false,
+            "friction_review_count": 0
+          }
+        },
+        "weak_local_seo_schema": {
+          "gap_type": "weak_local_seo_schema",
+          "label": "Weak Local SEO / Schema",
+          "detected": true,
+          "severity": 3,
+          "confidence": "high",
+          "evidence": "missing LocalBusiness JSON-LD schema; missing meta description; missing canonical link",
+          "details": {
+            "has_local_business_schema": false,
+            "schema_types": [],
+            "title": "Heartland HVAC | St. Louis",
+            "has_meta_description": false,
+            "has_h1": true,
+            "has_canonical": false,
+            "has_og_tags": true,
+            "mentions_geography": true
+          }
+        },
+        "negative_review_themes": {
+          "gap_type": "negative_review_themes",
+          "label": "Negative Review Themes",
+          "detected": true,
+          "severity": 3,
+          "confidence": "high",
+          "evidence": "arrival/wait-time communication (4.3/5 across 54 reviews)",
+          "details": {
+            "google_rating": 4.3,
+            "review_count": 54,
+            "themes": [
+              "arrival/wait-time communication"
+            ],
+            "cited_snippets": [
+              "Had to wait all afternoon because nobody sent a clear arrival window update."
+            ]
+          }
+        },
+        "hiring_pain": {
+          "gap_type": "hiring_pain",
+          "label": "Hiring / Ops Bottleneck",
+          "detected": true,
+          "severity": 4,
+          "confidence": "high",
+          "evidence": "2 active job post(s); bottleneck role(s): Service Coordinator (scheduling and customer updates)",
+          "details": {
+            "active_job_posts": 2,
+            "careers_url": "https://heartland-hvac.example.com/hiring",
+            "has_careers_link": true,
+            "bottleneck_roles": [
+              "Service Coordinator (scheduling and customer updates)"
+            ]
+          }
+        }
+      },
+      "detected_gap_count": 5,
+      "scores": {
+        "pain_severity_score": 68.0,
+        "ease_of_build_score": 88.0,
+        "deal_value_score": 82.0,
+        "opportunity_score": 78.2
+      },
+      "offer": {
+        "exact_pain_signal": "slow load (3.2s); missing mobile viewport meta tag; 2 active job post(s); bottleneck role(s): Service Coordinator (scheduling and customer updates); basic contact form only (no live self-serve scheduling); missing clear booking/estimate CTA",
+        "recommended_build": "Fast Mobile Landing Page + Instant Estimate & Online Booking Flow + Automated Intake/Callback Triage",
+        "estimated_price_band": "$5,500–$9,000",
+        "first_outreach_hook": "Noticed Heartland HVAC & Supply's site currently shows slow load (3.2s); missing mobile viewport meta tag—which usually costs mobile callers before they ever dial. Happy to share a short 3-point fix checklist if helpful."
+      },
+      "rank": 3
+    },
+    {
+      "id": "cand-03",
+      "name": "Archway HVAC Pros",
+      "url": "https://archway-hvac.example.com",
+      "category": "HVAC",
+      "geography": "St. Louis, MO",
+      "address": "11420 Gravois Rd, St. Louis, MO 63126",
+      "contact": {
+        "phone": "(314) 555-0126",
+        "email": "service@archway-hvac.example.com",
+        "contact_page": "https://archway-hvac.example.com/contact"
+      },
+      "social_signals": {
+        "google_business_profile": true,
+        "google_rating": 4.2,
+        "review_count": 78,
+        "facebook": "https://facebook.com/archway-hvac",
+        "instagram": null,
+        "linkedin": null,
+        "yelp": "https://yelp.com/biz/archway-hvac",
+        "careers_url": null,
+        "active_job_posts": 1,
+        "review_snippets": [
+          "Friendly team, but wish I could request an estimate and pick a time slot online instead of playing phone tag."
+        ],
+        "hiring_snippets": [
+          "Part-time Receptionist / Appointment Scheduler"
+        ]
+      },
+      "telemetry_mode": "dry-run-fixture",
+      "gaps": {
+        "slow_or_broken_site": {
+          "gap_type": "slow_or_broken_site",
+          "label": "Slow or Broken Site",
+          "detected": false,
+          "severity": 0,
+          "confidence": "high",
+          "evidence": "HTTP 200, 1820ms load, HTTPS valid, mobile viewport present.",
+          "details": {
+            "http_status": 200,
+            "load_time_ms": 1820,
+            "uses_https": true,
+            "ssl_valid": true,
+            "has_viewport": true,
+            "html_bytes": 96500
+          }
+        },
+        "missing_booking_intake": {
+          "gap_type": "missing_booking_intake",
+          "label": "Missing Booking or Intake",
+          "detected": true,
+          "severity": 5,
+          "confidence": "high",
+          "evidence": "no embedded booking platform or intake form detected; review confirms booking/intake friction",
+          "details": {
+            "has_booking_platform": false,
+            "booking_platform": null,
+            "has_intake_form": false,
+            "has_booking_cta": true,
+            "friction_review_count": 1
+          }
+        },
+        "weak_local_seo_schema": {
+          "gap_type": "weak_local_seo_schema",
+          "label": "Weak Local SEO / Schema",
+          "detected": true,
+          "severity": 4,
+          "confidence": "high",
+          "evidence": "missing LocalBusiness JSON-LD schema; title missing target city/niche focus; missing canonical link; missing OpenGraph tags",
+          "details": {
+            "has_local_business_schema": false,
+            "schema_types": [
+              "WebSite"
+            ],
+            "title": "Archway HVAC Pros",
+            "has_meta_description": true,
+            "has_h1": true,
+            "has_canonical": false,
+            "has_og_tags": false,
+            "mentions_geography": false
+          }
+        },
+        "negative_review_themes": {
+          "gap_type": "negative_review_themes",
+          "label": "Negative Review Themes",
+          "detected": true,
+          "severity": 3,
+          "confidence": "high",
+          "evidence": "scheduling/booking friction (4.2/5 across 78 reviews)",
+          "details": {
+            "google_rating": 4.2,
+            "review_count": 78,
+            "themes": [
+              "scheduling/booking friction"
+            ],
+            "cited_snippets": [
+              "Friendly team, but wish I could request an estimate and pick a time slot online instead of playing phone tag."
+            ]
+          }
+        },
+        "hiring_pain": {
+          "gap_type": "hiring_pain",
+          "label": "Hiring / Ops Bottleneck",
+          "detected": true,
+          "severity": 3,
+          "confidence": "high",
+          "evidence": "1 active job post(s); bottleneck role(s): Part-time Receptionist / Appointment Scheduler",
+          "details": {
+            "active_job_posts": 1,
+            "careers_url": null,
+            "has_careers_link": false,
+            "bottleneck_roles": [
+              "Part-time Receptionist / Appointment Scheduler"
+            ]
+          }
+        }
+      },
+      "detected_gap_count": 4,
+      "scores": {
+        "pain_severity_score": 59.2,
+        "ease_of_build_score": 78.0,
+        "deal_value_score": 79.0,
+        "opportunity_score": 70.8
+      },
+      "offer": {
+        "exact_pain_signal": "no embedded booking platform or intake form detected; review confirms booking/intake friction; missing LocalBusiness JSON-LD schema; title missing target city/niche focus; missing canonical link; missing OpenGraph tags; scheduling/booking friction (4.2/5 across 78 reviews); 1 active job post(s); bottleneck role(s): Part-time Receptionist / Appointment Scheduler",
+        "recommended_build": "Instant Estimate & Online Booking Flow + Automated Intake/Callback Triage + LocalBusiness Schema & City SEO Pack",
+        "estimated_price_band": "$4,000–$6,500",
+        "first_outreach_hook": "Saw Archway HVAC Pros doesn't have self-serve booking live yet, and a recent review mentioned scheduling friction. Want to see a lightweight estimate/booking flow tailored to your crew?"
+      },
+      "rank": 4
+    },
+    {
+      "id": "cand-05",
+      "name": "Cornerstone HVAC Group",
+      "url": "https://cornerstone-hvac.example.com",
+      "category": "HVAC",
+      "geography": "St. Louis, MO",
+      "address": "9640 Olive Blvd, Olivette, MO 63132",
+      "contact": {
+        "phone": "(314) 555-0193",
+        "email": "hello@cornerstone-hvac.example.com",
+        "contact_page": "https://cornerstone-hvac.example.com/contact"
+      },
+      "social_signals": {
+        "google_business_profile": true,
+        "google_rating": 4.5,
+        "review_count": 44,
+        "facebook": "https://facebook.com/cornerstone-hvac",
+        "instagram": "https://instagram.com/cornerstonehvac",
+        "linkedin": "https://linkedin.com/company/cornerstone-hvac",
+        "yelp": null,
+        "careers_url": null,
+        "active_job_posts": 0,
+        "review_snippets": [
+          "Fast booking, though the written estimate breakdown lacked line-item detail."
+        ],
+        "hiring_snippets": []
+      },
+      "telemetry_mode": "dry-run-fixture",
+      "gaps": {
+        "slow_or_broken_site": {
+          "gap_type": "slow_or_broken_site",
+          "label": "Slow or Broken Site",
+          "detected": false,
+          "severity": 0,
+          "confidence": "high",
+          "evidence": "HTTP 200, 1190ms load, HTTPS valid, mobile viewport present.",
+          "details": {
+            "http_status": 200,
+            "load_time_ms": 1190,
+            "uses_https": true,
+            "ssl_valid": true,
+            "has_viewport": true,
+            "html_bytes": 62000
+          }
+        },
+        "missing_booking_intake": {
+          "gap_type": "missing_booking_intake",
+          "label": "Missing Booking or Intake",
+          "detected": false,
+          "severity": 0,
+          "confidence": "high",
+          "evidence": "Booking/intake active (Calendly).",
+          "details": {
+            "has_booking_platform": true,
+            "booking_platform": "Calendly",
+            "has_intake_form": true,
+            "has_booking_cta": true,
+            "friction_review_count": 0
+          }
+        },
+        "weak_local_seo_schema": {
+          "gap_type": "weak_local_seo_schema",
+          "label": "Weak Local SEO / Schema",
+          "detected": true,
+          "severity": 4,
+          "confidence": "high",
+          "evidence": "missing LocalBusiness JSON-LD schema; missing meta description; title missing target city/niche focus; missing OpenGraph tags",
+          "details": {
+            "has_local_business_schema": false,
+            "schema_types": [
+              "Organization"
+            ],
+            "title": "Cornerstone HVAC Group",
+            "has_meta_description": false,
+            "has_h1": true,
+            "has_canonical": true,
+            "has_og_tags": false,
+            "mentions_geography": false
+          }
+        },
+        "negative_review_themes": {
+          "gap_type": "negative_review_themes",
+          "label": "Negative Review Themes",
+          "detected": true,
+          "severity": 3,
+          "confidence": "high",
+          "evidence": "quote/billing opacity (4.5/5 across 44 reviews)",
+          "details": {
+            "google_rating": 4.5,
+            "review_count": 44,
+            "themes": [
+              "quote/billing opacity"
+            ],
+            "cited_snippets": [
+              "Fast booking, though the written estimate breakdown lacked line-item detail."
+            ]
+          }
+        },
+        "hiring_pain": {
+          "gap_type": "hiring_pain",
+          "label": "Hiring / Ops Bottleneck",
+          "detected": false,
+          "severity": 0,
+          "confidence": "low",
+          "evidence": "No active hiring bottleneck signals detected.",
+          "details": {
+            "active_job_posts": 0,
+            "careers_url": null,
+            "has_careers_link": false,
+            "bottleneck_roles": []
+          }
+        }
+      },
+      "detected_gap_count": 2,
+      "scores": {
+        "pain_severity_score": 23.6,
+        "ease_of_build_score": 66.0,
+        "deal_value_score": 58.0,
+        "opportunity_score": 46.6
+      },
+      "offer": {
+        "exact_pain_signal": "missing LocalBusiness JSON-LD schema; missing meta description; title missing target city/niche focus; missing OpenGraph tags; quote/billing opacity (4.5/5 across 44 reviews)",
+        "recommended_build": "LocalBusiness Schema & City SEO Pack + Upfront Estimate Summary Template",
+        "estimated_price_band": "$2,500–$4,500",
+        "first_outreach_hook": "Spot-checked Cornerstone HVAC Group's site and noticed LocalBusiness schema and city-level SEO tags are missing. Would a quick checklist of the exact tags you're missing be useful?"
+      },
+      "rank": 5
+    },
+    {
+      "id": "cand-06",
+      "name": "Crestview HVAC Co.",
+      "url": "https://crestview-hvac.example.com",
+      "category": "HVAC",
+      "geography": "St. Louis, MO",
+      "address": "14210 Ladue Rd, Chesterfield, MO 63017",
+      "contact": {
+        "phone": "(314) 555-0175",
+        "email": "support@crestview-hvac.example.com",
+        "contact_page": "https://crestview-hvac.example.com/contact"
+      },
+      "social_signals": {
+        "google_business_profile": true,
+        "google_rating": 4.8,
+        "review_count": 115,
+        "facebook": "https://facebook.com/crestview-hvac",
+        "instagram": "https://instagram.com/crestviewhvac",
+        "linkedin": "https://linkedin.com/company/crestview-hvac",
+        "yelp": "https://yelp.com/biz/crestview-hvac",
+        "careers_url": null,
+        "active_job_posts": 0,
+        "review_snippets": [
+          "Booked online in two minutes and received confirmation texts right away."
+        ],
+        "hiring_snippets": []
+      },
+      "telemetry_mode": "dry-run-fixture",
+      "gaps": {
+        "slow_or_broken_site": {
+          "gap_type": "slow_or_broken_site",
+          "label": "Slow or Broken Site",
+          "detected": false,
+          "severity": 0,
+          "confidence": "high",
+          "evidence": "HTTP 200, 880ms load, HTTPS valid, mobile viewport present.",
+          "details": {
+            "http_status": 200,
+            "load_time_ms": 880,
+            "uses_https": true,
+            "ssl_valid": true,
+            "has_viewport": true,
+            "html_bytes": 48500
+          }
+        },
+        "missing_booking_intake": {
+          "gap_type": "missing_booking_intake",
+          "label": "Missing Booking or Intake",
+          "detected": false,
+          "severity": 0,
+          "confidence": "high",
+          "evidence": "Booking/intake active (ServiceTitan).",
+          "details": {
+            "has_booking_platform": true,
+            "booking_platform": "ServiceTitan",
+            "has_intake_form": true,
+            "has_booking_cta": true,
+            "friction_review_count": 0
+          }
+        },
+        "weak_local_seo_schema": {
+          "gap_type": "weak_local_seo_schema",
+          "label": "Weak Local SEO / Schema",
+          "detected": false,
+          "severity": 0,
+          "confidence": "high",
+          "evidence": "LocalBusiness schema (LocalBusiness), meta, H1, canonical, and geo signals look healthy.",
+          "details": {
+            "has_local_business_schema": true,
+            "schema_types": [
+              "LocalBusiness"
+            ],
+            "title": "Crestview HVAC Co. | St. Louis, MO",
+            "has_meta_description": true,
+            "has_h1": true,
+            "has_canonical": true,
+            "has_og_tags": true,
+            "mentions_geography": true
+          }
+        },
+        "negative_review_themes": {
+          "gap_type": "negative_review_themes",
+          "label": "Negative Review Themes",
+          "detected": false,
+          "severity": 0,
+          "confidence": "high",
+          "evidence": "No operational complaint themes detected in available review snippets.",
+          "details": {
+            "google_rating": 4.8,
+            "review_count": 115,
+            "themes": [],
+            "cited_snippets": []
+          }
+        },
+        "hiring_pain": {
+          "gap_type": "hiring_pain",
+          "label": "Hiring / Ops Bottleneck",
+          "detected": false,
+          "severity": 0,
+          "confidence": "low",
+          "evidence": "No active hiring bottleneck signals detected.",
+          "details": {
+            "active_job_posts": 0,
+            "careers_url": null,
+            "has_careers_link": false,
+            "bottleneck_roles": []
+          }
+        }
+      },
+      "detected_gap_count": 0,
+      "scores": {
+        "pain_severity_score": 0.0,
+        "ease_of_build_score": 40.0,
+        "deal_value_score": 56.0,
+        "opportunity_score": 28.8
+      },
+      "offer": {
+        "exact_pain_signal": "No major observable gaps; site loads cleanly with booking and LocalBusiness schema.",
+        "recommended_build": "Optional quarterly CRO & reputation monitoring checkup (low priority)",
+        "estimated_price_band": "$1,500–$2,500",
+        "first_outreach_hook": "Took a look at Crestview HVAC Co.'s site and booking flow—everything is already dialed in, so we'd only reach out if you expand to a new service line or location."
+      },
+      "rank": 6
+    }
+  ]
+}

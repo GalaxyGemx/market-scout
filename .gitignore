@@ -1,0 +1,15 @@
+# Secrets & environment
+.env
+.env.*
+
+# Python bytecode & virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local databases & temp files
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+.DS_Store
