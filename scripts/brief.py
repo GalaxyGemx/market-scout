@@ -15,9 +15,21 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_IN = REPO_ROOT / "data" / "diagnosed.json"
 DEFAULT_OUT = REPO_ROOT / "OPPORTUNITIES.md"
 
+SOCIAL_DISPLAY_NAMES = {
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "linkedin": "LinkedIn",
+    "yelp": "Yelp",
+}
+
 
 def utc_now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def clean_outreach_hook(value: Any) -> str:
+    """Strip fixture-only 'Simulated ' prefixes from outreach hook copy."""
+    return re.sub(r"\bSimulated\s+", "", str(value or ""))
 
 
 def sanitize_cell(value: Any) -> str:
@@ -83,7 +95,7 @@ def render_dossier(payload: dict[str, Any], top: int | None = None) -> str:
             offer.get("exact_pain_signal", ""),
             offer.get("recommended_build", ""),
             offer.get("estimated_price_band", ""),
-            offer.get("first_outreach_hook", ""),
+            clean_outreach_hook(offer.get("first_outreach_hook", "")),
         ]
         lines.append("| " + " | ".join(sanitize_cell(col) for col in row) + " |")
 
@@ -130,7 +142,7 @@ def render_dossier(payload: dict[str, Any], top: int | None = None) -> str:
             )
         for platform in ("facebook", "instagram", "linkedin", "yelp"):
             if social.get(platform):
-                social_bits.append(platform.title())
+                social_bits.append(SOCIAL_DISPLAY_NAMES[platform])
         if social.get("active_job_posts"):
             social_bits.append(f"{social['active_job_posts']} active job post(s)")
         lines.append(

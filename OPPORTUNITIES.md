@@ -3,7 +3,7 @@
 - **Niche:** HVAC
 - **Geography:** St. Louis, MO
 - **Mode:** `dry-run`
-- **Generated (UTC):** `2026-12-23T01:15:51Z`
+- **Generated (UTC):** `2026-12-23T01:24:32Z`
 - **Candidates Evaluated:** 6
 - **Opportunities Ranked:** 6
 
@@ -16,7 +16,7 @@
 | Rank | Company | Exact Pain Signal | Recommended Build | Estimated Price Band | First Outreach Hook |
 | ---: | --- | --- | --- | --- | --- |
 | 1 | Gateway HVAC Solutions | no embedded booking platform or intake form detected; review confirms booking/intake friction; missing clear booking/estimate CTA; missing LocalBusiness JSON-LD schema; missing meta description; title missing target city/niche focus; missing H1 heading; missing canonical link; missing OpenGraph tags; 3 active job post(s); bottleneck role(s): Urgently hiring full-time Dispatcher / Office Scheduler; Customer Service Representative (phone intake & callback coordination) | Fast Mobile Landing Page + Instant Estimate & Online Booking Flow + Automated Intake/Callback Triage | $5,500–$9,000 | Saw Gateway HVAC Solutions doesn't have self-serve booking live yet, and a recent review mentioned scheduling friction. Want to see a lightweight estimate/booking flow tailored to your crew? |
-| 2 | Midwest Precision HVAC | Simulated intermittent 503 Service Unavailable during peak hours; slow load (3.9s); no embedded booking platform or intake form detected; review confirms booking/intake friction; missing clear booking/estimate CTA; missing LocalBusiness JSON-LD schema; missing meta description; title missing target city/niche focus; missing canonical link; missing OpenGraph tags; 2 active job post(s); bottleneck role(s): Front Desk Intake Coordinator needed immediately; Office Manager / Billing Specialist | Reliable HTTPS Landing Fix + Instant Estimate & Online Booking Flow + Automated Intake/Callback Triage | $5,500–$9,000 | Noticed Midwest Precision HVAC's site currently shows Simulated intermittent 503 Service Unavailable during peak hours; slow load (3.9s)—which usually costs mobile callers before they ever dial. Happy to share a short 3-point fix checklist if helpful. |
+| 2 | Midwest Precision HVAC | Simulated intermittent 503 Service Unavailable during peak hours; slow load (3.9s); no embedded booking platform or intake form detected; review confirms booking/intake friction; missing clear booking/estimate CTA; missing LocalBusiness JSON-LD schema; missing meta description; title missing target city/niche focus; missing canonical link; missing OpenGraph tags; 2 active job post(s); bottleneck role(s): Front Desk Intake Coordinator needed immediately; Office Manager / Billing Specialist | Reliable HTTPS Landing Fix + Instant Estimate & Online Booking Flow + Automated Intake/Callback Triage | $5,500–$9,000 | Noticed Midwest Precision HVAC's site currently shows intermittent 503 Service Unavailable during peak hours; slow load (3.9s)—which usually costs mobile callers before they ever dial. Happy to share a short 3-point fix checklist if helpful. |
 | 3 | Heartland HVAC & Supply | slow load (3.2s); missing mobile viewport meta tag; 2 active job post(s); bottleneck role(s): Service Coordinator (scheduling and customer updates); basic contact form only (no live self-serve scheduling); missing clear booking/estimate CTA | Fast Mobile Landing Page + Instant Estimate & Online Booking Flow + Automated Intake/Callback Triage | $5,500–$9,000 | Noticed Heartland HVAC & Supply's site currently shows slow load (3.2s); missing mobile viewport meta tag—which usually costs mobile callers before they ever dial. Happy to share a short 3-point fix checklist if helpful. |
 | 4 | Archway HVAC Pros | no embedded booking platform or intake form detected; review confirms booking/intake friction; missing LocalBusiness JSON-LD schema; title missing target city/niche focus; missing canonical link; missing OpenGraph tags; scheduling/booking friction (4.2/5 across 78 reviews); 1 active job post(s); bottleneck role(s): Part-time Receptionist / Appointment Scheduler | Instant Estimate & Online Booking Flow + Automated Intake/Callback Triage + LocalBusiness Schema & City SEO Pack | $4,000–$6,500 | Saw Archway HVAC Pros doesn't have self-serve booking live yet, and a recent review mentioned scheduling friction. Want to see a lightweight estimate/booking flow tailored to your crew? |
 | 5 | Cornerstone HVAC Group | missing LocalBusiness JSON-LD schema; missing meta description; title missing target city/niche focus; missing OpenGraph tags; quote/billing opacity (4.5/5 across 44 reviews) | LocalBusiness Schema & City SEO Pack + Upfront Estimate Summary Template | $2,500–$4,500 | Spot-checked Cornerstone HVAC Group's site and noticed LocalBusiness schema and city-level SEO tags are missing. Would a quick checklist of the exact tags you're missing be useful? |
@@ -30,7 +30,7 @@
 - **Category / Location:** HVAC — 4120 Manchester Ave, St. Louis, MO 63110
 - **Website:** http://gateway-hvac.example.com
 - **Contact Signals:** Phone: (314) 555-0142; Email: info@gateway-hvac.example.com; Contact page: http://gateway-hvac.example.com/contact.html
-- **Social & Demand Signals:** Google rating 3.8/5 (142 reviews), Facebook, Linkedin, Yelp, 3 active job post(s)
+- **Social & Demand Signals:** Google rating 3.8/5 (142 reviews), Facebook, LinkedIn, Yelp, 3 active job post(s)
 
 **Gap Diagnostics:**
 - `[GAP | sev 4/5]` **Slow or Broken Site:** slow load (4.2s); no valid HTTPS/TLS; missing mobile viewport meta tag
@@ -90,7 +90,7 @@
 - **Category / Location:** HVAC — 9640 Olive Blvd, Olivette, MO 63132
 - **Website:** https://cornerstone-hvac.example.com
 - **Contact Signals:** Phone: (314) 555-0193; Email: hello@cornerstone-hvac.example.com; Contact page: https://cornerstone-hvac.example.com/contact
-- **Social & Demand Signals:** Google rating 4.5/5 (44 reviews), Facebook, Instagram, Linkedin
+- **Social & Demand Signals:** Google rating 4.5/5 (44 reviews), Facebook, Instagram, LinkedIn
 
 **Gap Diagnostics:**
 - `[OK | sev 0/5]` **Slow or Broken Site:** HTTP 200, 1190ms load, HTTPS valid, mobile viewport present.
@@ -105,7 +105,7 @@
 - **Category / Location:** HVAC — 14210 Ladue Rd, Chesterfield, MO 63017
 - **Website:** https://crestview-hvac.example.com
 - **Contact Signals:** Phone: (314) 555-0175; Email: support@crestview-hvac.example.com; Contact page: https://crestview-hvac.example.com/contact
-- **Social & Demand Signals:** Google rating 4.8/5 (115 reviews), Facebook, Instagram, Linkedin, Yelp
+- **Social & Demand Signals:** Google rating 4.8/5 (115 reviews), Facebook, Instagram, LinkedIn, Yelp
 
 **Gap Diagnostics:**
 - `[OK | sev 0/5]` **Slow or Broken Site:** HTTP 200, 880ms load, HTTPS valid, mobile viewport present.
