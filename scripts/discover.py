@@ -19,6 +19,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -32,6 +33,21 @@ DEFAULT_NICHE = "HVAC"
 DEFAULT_GEOGRAPHY = "St. Louis, MO"
 USER_AGENT = "MarketScout/1.0 (demand-first local research; stdlib)"
 MAX_HTML_BYTES = 512 * 1024
+
+OVERPASS_ENDPOINTS = (
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+)
+NON_BUSINESS_OSM_CLASSES = {
+    "highway",
+    "boundary",
+    "place",
+    "waterway",
+    "natural",
+    "landuse",
+    "railway",
+}
 
 PHONE_RE = re.compile(r"(?:\+?1[-.\s]?)?\(?\b[2-9]\d{2}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b")
 EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
@@ -822,13 +838,115 @@ def resolve_osm_tags(niche: str) -> list[tuple[str, str]]:
     return matched
 
 
+def discover_nominatim_pois(
+    niche: str,
+    geography: str,
+    lat: float,
+    lon: float,
+    limit: int,
+    timeout: float,
+) -> list[dict[str, Any]]:
+    """Fallback bounded POI search via Nominatim when Overpass endpoints are unavailable."""
+    # Respect Nominatim's 1 req/sec usage policy after geocoding.
+    time.sleep(1.1)
+    viewbox = f"{lon - 0.30:.4f},{lat + 0.25:.4f},{lon + 0.20:.4f},{lat - 0.25:.4f}"
+    poi_url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(
+        {
+            "q": niche,
+            "viewbox": viewbox,
+            "bounded": "1",
+            "format": "jsonv2",
+            "extratags": "1",
+            "addressdetails": "1",
+            "limit": "40",
+        }
+    )
+    req = urllib.request.Request(poi_url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        items = json.loads(resp.read().decode("utf-8"))
+
+    seen_names: set[str] = set()
+    candidates: list[dict[str, Any]] = []
+    for item in items:
+        if item.get("class") in NON_BUSINESS_OSM_CLASSES:
+            continue
+        name = (item.get("name") or "").strip()
+        if not name or name.lower() in seen_names:
+            continue
+        seen_names.add(name.lower())
+
+        extratags = item.get("extratags") or {}
+        addr = item.get("address") or {}
+        url = normalize_url(extratags.get("website") or extratags.get("contact:website"))
+        phone = extratags.get("phone") or extratags.get("contact:phone")
+        email = extratags.get("email") or extratags.get("contact:email")
+
+        street = " ".join(
+            p for p in (addr.get("house_number", ""), addr.get("road", "")) if p
+        ).strip()
+        locality = addr.get("city") or addr.get("town") or addr.get("suburb") or ""
+        state = addr.get("state", "")
+        postcode = addr.get("postcode", "")
+        addr_bits = [
+            b for b in (street, ", ".join(p for p in (locality, state) if p), postcode) if b
+        ]
+        address = ", ".join(addr_bits) if addr_bits else geography
+
+        candidates.append(
+            {
+                "id": "",
+                "name": name,
+                "url": url,
+                "category": (
+                    extratags.get("healthcare")
+                    or item.get("type")
+                    or item.get("class")
+                    or niche
+                ),
+                "geography": geography,
+                "address": address,
+                "contact": {
+                    "phone": phone,
+                    "email": email,
+                    "contact_page": None,
+                },
+                "social_signals": {
+                    "google_business_profile": None,
+                    "google_rating": None,
+                    "review_count": None,
+                    "facebook": normalize_url(
+                        extratags.get("contact:facebook") or extratags.get("facebook")
+                    ),
+                    "instagram": normalize_url(
+                        extratags.get("contact:instagram") or extratags.get("instagram")
+                    ),
+                    "linkedin": normalize_url(
+                        extratags.get("contact:linkedin") or extratags.get("linkedin")
+                    ),
+                    "yelp": None,
+                    "careers_url": None,
+                    "active_job_posts": 0,
+                    "review_snippets": [],
+                    "hiring_snippets": [],
+                },
+                "source": "openstreetmap-nominatim",
+            }
+        )
+
+    candidates.sort(key=lambda c: 0 if c["url"] else 1)
+    selected = candidates[:limit]
+    for idx, cand in enumerate(selected, start=1):
+        cand["id"] = f"cand-{idx:02d}"
+    return selected
+
+
 def discover_openstreetmap(
     niche: str,
     geography: str,
     limit: int,
     timeout: float,
-) -> list[dict[str, Any]]:
-    """Zero-key fallback using Nominatim geocoding + Overpass API."""
+) -> tuple[list[dict[str, Any]], str]:
+    """Zero-key fallback using Nominatim geocoding + Overpass API (with Nominatim POI fallback)."""
     nom_url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(
         {"q": geography, "format": "json", "limit": "1"}
     )
@@ -857,80 +975,109 @@ def discover_openstreetmap(
     overpass_query = (
         f"[out:json][timeout:{int(max(10, timeout))}];\n(\n"
         + "\n".join(clauses)
-        + "\n);\nout center tags 60;\n"
+        + "\n);\nout center 60;\n"
     )
     ov_data = urllib.parse.urlencode({"data": overpass_query}).encode("utf-8")
-    ov_req = urllib.request.Request(
-        "https://overpass-api.de/api/interpreter",
-        data=ov_data,
-        method="POST",
-        headers={"User-Agent": USER_AGENT},
-    )
-    with urllib.request.urlopen(ov_req, timeout=max(15.0, timeout)) as resp:
-        result = json.loads(resp.read().decode("utf-8"))
+    ov_timeout = min(timeout, 8.0)
 
-    seen_names: set[str] = set()
-    candidates: list[dict[str, Any]] = []
-    for element in result.get("elements", []):
-        tags = element.get("tags") or {}
-        name = (tags.get("name") or "").strip()
-        if not name or name.lower() in seen_names:
-            continue
-        seen_names.add(name.lower())
-
-        url = normalize_url(tags.get("website") or tags.get("contact:website"))
-        phone = tags.get("phone") or tags.get("contact:phone")
-        email = tags.get("email") or tags.get("contact:email")
-        street_parts = [
-            tags.get("addr:housenumber", ""),
-            tags.get("addr:street", ""),
-        ]
-        street = " ".join(p for p in street_parts if p).strip()
-        city = tags.get("addr:city", "")
-        state = tags.get("addr:state", "")
-        postcode = tags.get("addr:postcode", "")
-        addr_bits = [b for b in (street, ", ".join(p for p in (city, state) if p), postcode) if b]
-        address = ", ".join(addr_bits) if addr_bits else geography
-
-        candidates.append(
-            {
-                "id": f"cand-{len(candidates) + 1:02d}",
-                "name": name,
-                "url": url,
-                "category": (
-                    tags.get("craft")
-                    or tags.get("amenity")
-                    or tags.get("healthcare")
-                    or tags.get("shop")
-                    or tags.get("office")
-                    or niche
-                ),
-                "geography": geography,
-                "address": address,
-                "contact": {
-                    "phone": phone,
-                    "email": email,
-                    "contact_page": None,
-                },
-                "social_signals": {
-                    "google_business_profile": None,
-                    "google_rating": None,
-                    "review_count": None,
-                    "facebook": normalize_url(tags.get("contact:facebook") or tags.get("facebook")),
-                    "instagram": normalize_url(tags.get("contact:instagram") or tags.get("instagram")),
-                    "linkedin": normalize_url(tags.get("contact:linkedin") or tags.get("linkedin")),
-                    "yelp": None,
-                    "careers_url": None,
-                    "active_job_posts": 0,
-                    "review_snippets": [],
-                    "hiring_snippets": [],
-                },
-                "source": "openstreetmap-overpass",
-            }
+    elements: list[dict[str, Any]] = []
+    for endpoint in OVERPASS_ENDPOINTS:
+        ov_req = urllib.request.Request(
+            endpoint,
+            data=ov_data,
+            method="POST",
+            headers={"User-Agent": USER_AGENT},
         )
-        if len(candidates) >= limit:
-            break
-    return candidates
+        try:
+            with urllib.request.urlopen(ov_req, timeout=ov_timeout) as resp:
+                result = json.loads(resp.read().decode("utf-8"))
+            candidate_elements = result.get("elements")
+            if isinstance(candidate_elements, list) and candidate_elements:
+                elements = candidate_elements
+                break
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError):
+            continue
+
+    if elements:
+        seen_names: set[str] = set()
+        candidates: list[dict[str, Any]] = []
+        for element in elements:
+            tags = element.get("tags") or {}
+            name = (tags.get("name") or "").strip()
+            if not name or name.lower() in seen_names:
+                continue
+            seen_names.add(name.lower())
+
+            url = normalize_url(tags.get("website") or tags.get("contact:website"))
+            phone = tags.get("phone") or tags.get("contact:phone")
+            email = tags.get("email") or tags.get("contact:email")
+            street_parts = [
+                tags.get("addr:housenumber", ""),
+                tags.get("addr:street", ""),
+            ]
+            street = " ".join(p for p in street_parts if p).strip()
+            city = tags.get("addr:city", "")
+            state = tags.get("addr:state", "")
+            postcode = tags.get("addr:postcode", "")
+            addr_bits = [b for b in (street, ", ".join(p for p in (city, state) if p), postcode) if b]
+            address = ", ".join(addr_bits) if addr_bits else geography
+
+            candidates.append(
+                {
+                    "id": "",
+                    "name": name,
+                    "url": url,
+                    "category": (
+                        tags.get("craft")
+                        or tags.get("amenity")
+                        or tags.get("healthcare")
+                        or tags.get("shop")
+                        or tags.get("office")
+                        or niche
+                    ),
+                    "geography": geography,
+                    "address": address,
+                    "contact": {
+                        "phone": phone,
+                        "email": email,
+                        "contact_page": None,
+                    },
+                    "social_signals": {
+                        "google_business_profile": None,
+                        "google_rating": None,
+                        "review_count": None,
+                        "facebook": normalize_url(tags.get("contact:facebook") or tags.get("facebook")),
+                        "instagram": normalize_url(tags.get("contact:instagram") or tags.get("instagram")),
+                        "linkedin": normalize_url(tags.get("contact:linkedin") or tags.get("linkedin")),
+                        "yelp": None,
+                        "careers_url": None,
+                        "active_job_posts": 0,
+                        "review_snippets": [],
+                        "hiring_snippets": [],
+                    },
+                    "source": "openstreetmap-overpass",
+                }
+            )
+        if candidates:
+            candidates.sort(key=lambda c: 0 if c["url"] else 1)
+            selected = candidates[:limit]
+            for idx, cand in enumerate(selected, start=1):
+                cand["id"] = f"cand-{idx:02d}"
+            return selected, "openstreetmap-overpass"
+
+    print(
+        "[discover] Overpass unavailable; falling back to OpenStreetMap Nominatim POI search.",
+        file=sys.stderr,
+    )
+    fallback_candidates = discover_nominatim_pois(
+        niche=niche,
+        geography=geography,
+        lat=lat,
+        lon=lon,
+        limit=limit,
+        timeout=timeout,
+    )
+    return fallback_candidates, "openstreetmap-nominatim"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -993,13 +1140,12 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 source = "google-places-api-v1"
             else:
-                candidates = discover_openstreetmap(
+                candidates, source = discover_openstreetmap(
                     niche=niche,
                     geography=geography,
                     limit=limit,
                     timeout=args.timeout,
                 )
-                source = "openstreetmap-overpass"
         except (urllib.error.URLError, TimeoutError, OSError, RuntimeError, ValueError, json.JSONDecodeError) as exc:
             print(
                 f"[discover] Live discovery failed ({exc}). "
